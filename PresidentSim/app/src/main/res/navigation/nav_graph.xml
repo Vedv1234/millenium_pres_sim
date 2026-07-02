@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/countryFragment">
+
+    <fragment
+        android:id="@+id/countryFragment"
+        android:name="com.millenium.presidentsim.ui.screens.CountrySelectFragment"
+        android:label="Choose Country" >
+        <action android:id="@+id/action_country_to_hud"
+                app:destination="@id/hudFragment"
+                app:popUpTo="@id/countryFragment"
+                app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment android:id="@+id/hudFragment"
+        android:name="com.millenium.presidentsim.ui.screens.HudFragment"
+        android:label="HUD" >
+        <action android:id="@+id/action_hud_to_build"     app:destination="@id/buildFragment" />
+        <action android:id="@+id/action_hud_to_diplomacy" app:destination="@id/diplomacyFragment" />
+        <action android:id="@+id/action_hud_to_war"       app:destination="@id/warFragment" />
+        <action android:id="@+id/action_hud_to_summit"    app:destination="@id/summitFragment" />
+        <action android:id="@+id/action_hud_to_research"  app:destination="@id/researchFragment" />
+        <action android:id="@+id/action_hud_to_events"    app:destination="@id/eventsFragment" />
+        <action android:id="@+id/action_hud_to_settings"  app:destination="@id/settingsFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/buildFragment"
+        android:name="com.millenium.presidentsim.ui.screens.BuildFragment" android:label="Build"/>
+    <fragment android:id="@+id/diplomacyFragment"
+        android:name="com.millenium.presidentsim.ui.screens.DiplomacyFragment" android:label="Diplomacy"/>
+    <fragment android:id="@+id/warFragment"
+        android:name="com.millenium.presidentsim.ui.screens.WarFragment" android:label="War"/>
+    <fragment android:id="@+id/summitFragment"
+        android:name="com.millenium.presidentsim.ui.screens.SummitFragment" android:label="Summits"/>
+    <fragment android:id="@+id/researchFragment"
+        android:name="com.millenium.presidentsim.ui.screens.ResearchFragment" android:label="Research"/>
+    <fragment android:id="@+id/eventsFragment"
+        android:name="com.millenium.presidentsim.ui.screens.EventsFragment" android:label="Events"/>
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.millenium.presidentsim.ui.screens.SettingsFragment" android:label="Settings"/>
+    <fragment android:id="@+id/rankingsFragment"
+        android:name="com.millenium.presidentsim.ui.screens.RankingsFragment" android:label="World Rankings"/>
+    <fragment android:id="@+id/cabinetFragment"
+        android:name="com.millenium.presidentsim.ui.screens.CabinetFragment" android:label="Cabinet"/>
+    <fragment android:id="@+id/strategyFragment"
+        android:name="com.millenium.presidentsim.ui.screens.StrategyFragment" android:label="Strategy"/>
+    <fragment android:id="@+id/governanceFragment"
+        android:name="com.millenium.presidentsim.ui.screens.GovernanceFragment" android:label="Governance"/>
+</navigation>

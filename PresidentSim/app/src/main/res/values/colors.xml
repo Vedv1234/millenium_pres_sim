@@ -1,0 +1,12 @@
+<resources>
+    <color name="gold">#D4AF37</color>
+    <color name="deep_blue">#0B1B3A</color>
+    <color name="midnight">#0A0F1F</color>
+    <color name="surface">#12182B</color>
+    <color name="surface_alt">#1A2240</color>
+    <color name="crimson">#B22234</color>
+    <color name="amber">#E5A53B</color>
+    <color name="emerald">#3CB371</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+</resources>

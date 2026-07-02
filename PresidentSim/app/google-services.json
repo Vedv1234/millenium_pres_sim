@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1008457440574",
+    "project_id": "millenium-pres-sim",
+    "storage_bucket": "millenium-pres-sim.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1008457440574:android:3a7c372efe62ea796da06f",
+        "android_client_info": {
+          "package_name": "com.millenium.presidentsim"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIt14KtTLihDiTvOu-sKF5YN0Lo15ipNw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

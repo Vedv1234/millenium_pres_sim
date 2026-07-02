@@ -1,0 +1,933 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <LinearLayout android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <TextView android:text="Strategic Command"
+            android:textColor="@color/gold" android:textSize="22sp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/ideologyLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingTop="4dp" android:paddingBottom="8dp"/>
+
+        <!-- Nuclear -->
+        <TextView android:text="Nuclear Program"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="10dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/nuclearStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp"
+            android:paddingBottom="6dp"/>
+
+        <LinearLayout android:id="@+id/strikeButtons"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- World events -->
+        <TextView android:text="Host a World Event"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/worldEventStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp"
+            android:paddingBottom="6dp"/>
+
+        <LinearLayout android:id="@+id/worldEventButtons"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- State media -->
+        <TextView android:text="State Media Network"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:text="When ON: propaganda costs are halved, but scandal events hit approval double."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnToggleMedia"
+            android:text="Activate State Media"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Stock market -->
+        <TextView android:text="National Stock Index"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/marketLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"/>
+
+        <TextView
+            android:text="Index moves each turn based on GDP growth and market noise. Treasury earns/loses 0.4% scaled to monthly change."
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="11sp" android:paddingTop="4dp"/>
+
+        <!-- Space race -->
+        <TextView android:text="Space Race"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/spaceStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"/>
+
+        <LinearLayout android:id="@+id/spaceButtons"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <Button android:id="@+id/btnMissionControl"
+            android:text="🚀 Mission Control (interactive launch)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Conscription -->
+        <TextView android:text="Conscription"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Activate: +100 military instantly, but -3 approval every month while on."
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnConscription"
+            android:text="Activate Conscription"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Interest rate -->
+        <TextView android:text="Interest Rate Policy"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Low = GDP grows faster but inflation rises. High = fights inflation but slows GDP."
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"/>
+
+        <RadioGroup android:id="@+id/rateGroup"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/rateLow"    android:text="Low" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <RadioButton android:id="@+id/rateNormal" android:text="Normal" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true"/>
+            <RadioButton android:id="@+id/rateHigh"   android:text="High" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </RadioGroup>
+
+        <!-- Anti-corruption -->
+        <TextView android:text="Anti-Corruption"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Spend $2M for a crackdown — reduces corruption by up to 20 but costs 3 approval short-term."
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnAntiCorruption"
+            android:text="Launch Anti-Corruption Drive"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Media Empire -->
+        <TextView android:text="Media Empire"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/mediaLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnBuyMedia"
+            android:text="Buy Media Outlet ($2M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- National Holidays -->
+        <TextView android:text="National Holidays (max 2)"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <LinearLayout android:id="@+id/holidayButtons"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- Debt Restructuring -->
+        <TextView android:text="Debt Restructuring"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Available at BB credit or worse. Extends all loan terms by 50% (lower monthly payments). 48-month cooldown."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnRestructure"
+            android:text="Restructure Debt"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Sovereign Wealth Fund -->
+        <TextView android:text="Sovereign Wealth Fund"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/fundLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnDeposit"
+                android:text="Deposit $10M"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+            <Button android:id="@+id/btnWithdraw"
+                android:text="Withdraw $10M"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"/>
+        </LinearLayout>
+
+        <!-- Propaganda Radio -->
+        <TextView android:text="Propaganda Radio"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Build a radio network ($3M) that boosts relations with 5 neighbors +2/mo and cultural influence +3/mo."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnRadio"
+            android:text="Build Radio Network ($3M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Cabinet Reshuffle -->
+        <TextView android:text="Cabinet Reshuffle"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Fire all advisors, gain +5 approval fresh-start. Hire 3 new ones after. Once per election cycle (48mo)."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnReshuffle"
+            android:text="Reshuffle Cabinet ($1M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Latest Poll -->
+        <TextView android:text="Latest Opinion Poll"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/pollLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"/>
+
+        <!-- Emergency Powers -->
+        <TextView android:text="Emergency Powers"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/emergencyLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnEmergency"
+            android:text="Declare Emergency"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Trade Tariffs -->
+        <TextView android:text="Trade Tariffs"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <RadioGroup android:id="@+id/tariffGroup"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/tariffFree" android:text="Free" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true"/>
+            <RadioButton android:id="@+id/tariffLow"  android:text="10%" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <RadioButton android:id="@+id/tariffMed"  android:text="25%" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <RadioButton android:id="@+id/tariffHigh" android:text="50%" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </RadioGroup>
+
+        <!-- Surveillance -->
+        <TextView android:text="Domestic Surveillance"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Halves rebellion chance, blocks espionage. Costs $500K/mo, -3 civil liberties/mo."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnSurveillance"
+            android:text="Activate Surveillance"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Military Parade -->
+        <TextView android:text="Military Parade"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnParade"
+            android:text="Host Parade ($1M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Energy index (display only) -->
+        <TextView android:text="Energy Independence"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/energyLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"/>
+
+        <!-- Print Money -->
+        <TextView android:text="Central Bank"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnPrint"
+            android:text="Print $5M (inflation +8)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Think Tanks -->
+        <TextView android:text="Think Tanks"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/thinkLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnThinkTank"
+            android:text="Fund Think Tank ($3M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Anti-Piracy -->
+        <TextView android:text="Maritime Security"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/piracyLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnAntiPiracy"
+            android:text="Deploy Anti-Piracy Patrol ($1M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Museum -->
+        <TextView android:text="National Museum"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnMuseum"
+            android:text="Build Museum ($5M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Black Ops -->
+        <TextView android:text="Black Ops Budget"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Divert $1-5M/mo. Boosts espionage/cyber by 5%/level. 5%/turn exposure risk (scandal)."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <RadioGroup android:id="@+id/blackOpsGroup"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/bo0" android:text="Off" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true"/>
+            <RadioButton android:id="@+id/bo1" android:text="$1M" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <RadioButton android:id="@+id/bo3" android:text="$3M" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <RadioButton android:id="@+id/bo5" android:text="$5M" android:textColor="@color/text_primary"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        </RadioGroup>
+
+        <!-- Brain Gain -->
+        <TextView android:text="Brain Gain Program"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Recruit foreign scientists ($2M). 12 months → +10 education + one free tech."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:paddingBottom="6dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnBrainGain"
+            android:text="Launch Brain Gain ($2M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- National Lottery -->
+        <TextView android:text="National Lottery"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/lotteryLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnLottery"
+            android:text="Launch Lottery ($2M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnSuperDraw"
+            android:text="Super Draw ($2M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone"/>
+
+        <!-- Tourism Campaign -->
+        <TextView android:text="Tourism Campaign"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/tourismCampaignLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnTourismCampaign"
+            android:text="Launch Campaign ($4M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Water Crisis -->
+        <TextView android:text="Water Infrastructure"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/waterLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnDesalination"
+            android:text="Build Desalination Plant ($8M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- National Guard -->
+        <TextView android:text="National Guard"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/guardLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnGuard"
+            android:text="Establish National Guard ($3M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Media Censorship -->
+        <TextView android:text="Media Censorship"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/censorLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnCensor"
+            android:text="Toggle Censorship"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- National Airline -->
+        <TextView android:text="National Airline"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/airlineLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnAirline"
+            android:text="Establish Airline ($10M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Arms Limitation Treaty -->
+        <TextView android:text="Arms Limitation Treaty"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/armsLimitLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnArmsLimit"
+            android:text="Sign Arms Limitation"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Population Policy -->
+        <TextView android:text="Population Policy"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/popPolicyLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <RadioGroup android:id="@+id/popPolicyGroup"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/popNeutral" android:text="Neutral"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"/>
+            <RadioButton android:id="@+id/popProNatal" android:text="Pro-Natal"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"/>
+            <RadioButton android:id="@+id/popOneChild" android:text="One-Child"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"/>
+        </RadioGroup>
+
+        <!-- Cyber Defense Grid -->
+        <TextView android:text="Cyber Defense Grid"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/cyberDefLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnCyberDef"
+            android:text="Upgrade Cyber Defense"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Heritage Sites -->
+        <TextView android:text="Cultural Heritage Sites"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/heritageLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnHeritage"
+            android:text="Designate Heritage Site ($3M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Public Transit -->
+        <TextView android:text="Public Transit System"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/transitLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnTransit"
+            android:text="Upgrade Transit ($5M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- State Religion -->
+        <TextView android:text="State Religion Policy"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/religionLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <RadioGroup android:id="@+id/religionGroup"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton android:id="@+id/relNone" android:text="None"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"/>
+            <RadioButton android:id="@+id/relOfficial" android:text="Official"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"/>
+            <RadioButton android:id="@+id/relSecular" android:text="Secular"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary"/>
+        </RadioGroup>
+
+        <!-- Foreign Students -->
+        <TextView android:text="Foreign Students Program"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/studentsLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnStudents"
+            android:text="Launch Program"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Border Wall -->
+        <TextView android:text="Border Wall"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/wallLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnWall"
+            android:text="Build Wall ($6M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- National Sports League -->
+        <TextView android:text="National Sports League"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/sportsLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnSports"
+            android:text="Establish League ($4M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnChampionship"
+            android:text="Host Intl Championship ($5M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone"/>
+
+        <!-- Pandemic Preparedness -->
+        <TextView android:text="Pandemic Preparedness"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/pandemicLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnPandemic"
+            android:text="Upgrade Preparedness ($3M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Currency Peg -->
+        <TextView android:text="Currency Peg"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/pegLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnPeg"
+            android:text="Peg Currency"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Whistleblower -->
+        <TextView android:text="Whistleblower System"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/whistleLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnWhistle"
+            android:text="Enable Whistleblowers"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Foreign Military Base -->
+        <TextView android:text="Foreign Military Base"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/baseLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnBase"
+            android:text="Invite Foreign Base"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- National Pension Fund -->
+        <TextView android:text="National Pension Fund"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/pensionLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnPension"
+            android:text="Establish Pension ($2M/mo)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Space Tourism -->
+        <TextView android:text="Space Tourism"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/spaceTourLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnSpaceTour"
+            android:text="Launch Space Tourism"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Digital Currency -->
+        <TextView android:text="National Digital Currency"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/digitalLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnDigital"
+            android:text="Launch Digital Currency ($7M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Free Trade Zone -->
+        <TextView android:text="Free Trade Zone"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/ftzLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnFTZ"
+            android:text="Designate Trade Zone ($5M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Climate Engineering -->
+        <TextView android:text="Climate Engineering"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/climateEngLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnClimateEng"
+            android:text="Activate ($10M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Public Housing -->
+        <TextView android:text="Public Housing"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/housingLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnHousing"
+            android:text="Upgrade Housing ($4M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- War Bonds -->
+        <TextView android:text="War Bonds"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/warBondLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnWarBond"
+            android:text="Issue War Bonds"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Mercenaries -->
+        <TextView android:text="Mercenary Army"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/mercLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnMerc"
+            android:text="Hire Mercenaries ($3M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Underground Bunker -->
+        <TextView android:text="Underground Bunker"
+            android:textColor="@color/crimson" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/bunkerLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnBunker"
+            android:text="Build Bunker ($12M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Veterans Affairs -->
+        <TextView android:text="Veterans Affairs"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/vetLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnVet"
+            android:text="Fund Veterans"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Reserve Corps -->
+        <TextView android:text="National Reserve Corps"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/reserveLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnReserve"
+            android:text="Build Reserve Corps ($2M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Debt-for-Nature Swap -->
+        <TextView android:text="Debt-for-Nature Swap"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/debtNatureLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnDebtNature"
+            android:text="Swap $10M Debt for Nature"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Succession Planning -->
+        <TextView android:text="Succession Planning"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/successorLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <LinearLayout android:id="@+id/successorButtons"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- Resource Stockpile -->
+        <TextView android:text="Resource Stockpile"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/stockpileLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnBuyOil" android:text="Buy Oil"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="11sp"/>
+            <Button android:id="@+id/btnSellOil" android:text="Sell Oil"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="11sp"/>
+            <Button android:id="@+id/btnBuyGold" android:text="Buy Gold"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="11sp"/>
+            <Button android:id="@+id/btnSellGold" android:text="Sell Gold"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="11sp"/>
+        </LinearLayout>
+
+        <!-- Maintenance Fund -->
+        <TextView android:text="Infrastructure Maintenance Fund"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/maintLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnMaint"
+            android:text="Activate Fund ($1M/mo)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Cyber Insurance -->
+        <TextView android:text="Cyber Insurance"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/cyberInsLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnCyberIns"
+            android:text="Buy Insurance ($1M/mo)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Crypto Mining -->
+        <TextView android:text="National Crypto Mining"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/cryptoLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnCrypto"
+            android:text="Start Mining"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Crisis Hotline -->
+        <TextView android:text="Crisis Hotline"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/hotlineLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnHotline"
+            android:text="Activate Hotline ($2M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Annual Festival -->
+        <TextView android:text="National Festival"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/festivalLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnFestival"
+            android:text="Hold Festival ($500K)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Citizen Protection -->
+        <TextView android:text="Citizen Protection Abroad"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/citizenProtLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnCitizenProt"
+            android:text="Activate ($1.5M/mo)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Emergency Cabinet Meeting -->
+        <TextView android:text="Emergency Cabinet Meeting"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/cabinetMeetLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnCabEcon" android:text="Economy +$3M"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="11sp"/>
+            <Button android:id="@+id/btnCabMil" android:text="Military +30"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="11sp"/>
+            <Button android:id="@+id/btnCabAppr" android:text="Approval +5"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textSize="11sp"/>
+        </LinearLayout>
+
+        <!-- Propaganda Blitz -->
+        <TextView android:text="Propaganda Blitz"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/blitzLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnBlitz"
+            android:text="Launch Blitz ($3M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Legacy Speech -->
+        <TextView android:text="Final Legacy Speech"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/speechLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnSpeech"
+            android:text="Give Speech"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <!-- Counter-Propaganda -->
+        <TextView android:text="Counter-Propaganda"
+            android:textColor="@color/gold" android:textStyle="bold" android:paddingTop="18dp"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/propCounterLine"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+        <Button android:id="@+id/btnPropCounter"
+            android:text="Launch Counter ($2M)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+</ScrollView>

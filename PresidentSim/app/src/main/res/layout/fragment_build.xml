@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Build Infrastructure"
+        android:textColor="@color/gold"
+        android:textSize="22sp" android:textStyle="bold"/>
+
+    <TextView android:id="@+id/treasuryLabel"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary" android:paddingBottom="8dp"/>
+
+    <TextView android:id="@+id/queueLabel"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary" android:textSize="12sp"
+        android:paddingBottom="8dp"/>
+
+    <Button android:id="@+id/btnSell"
+        android:text="Sell raw output (one sale per turn)"
+        android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+    <!-- Commodity market -->
+    <TextView android:id="@+id/commodityLine"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary" android:textSize="12sp"
+        android:paddingTop="6dp" android:paddingBottom="4dp"/>
+
+    <LinearLayout android:id="@+id/commodityButtons"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</LinearLayout>

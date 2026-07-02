@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp">
+
+    <TextView android:text="War Room"
+        android:textColor="@color/crimson" android:textSize="22sp" android:textStyle="bold"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+    <TextView android:id="@+id/activeLabel"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary" android:paddingBottom="8dp"/>
+
+    <Button android:id="@+id/btnExileGov"
+        android:text="Form Government-in-Exile"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:visibility="gone"/>
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
+        android:layout_width="match_parent" android:layout_height="match_parent"/>
+</LinearLayout>

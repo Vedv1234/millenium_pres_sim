@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical" android:padding="12dp" android:layout_margin="4dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+
+        <TextView android:id="@+id/flag"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="22sp" android:paddingEnd="10dp"/>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/name"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/text_primary" android:textStyle="bold"/>
+            <TextView android:id="@+id/details"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary" android:textSize="12sp"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/rel"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingTop="8dp"
+        android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnTrade"     android:text="Trade"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnNAP"       android:text="NAP"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnAlly"      android:text="Alliance"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnSanction"  android:text="Sanction"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnSpy"       android:text="Spy"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnSabotage"  android:text="Sabotage"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnStealTech" android:text="Steal Tech"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnEmbargo" android:text="Embargo"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnVisit" android:text="Visit"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnAid" android:text="Aid $3M"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnCoup" android:text="Regime Chg"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnEmbassy" android:text="Embassy"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnScandal" android:text="Leak Scandal"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnAsylum" android:text="Asylum"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnEnvoy" android:text="Envoy"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnCoalition" android:text="Coalition"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnGift" android:text="Gift $1M"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnAssassinate" android:text="Assassinate"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnTechBan" android:text="Tech Ban"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnCourt" android:text="Court $2M"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnBoycott" android:text="Boycott"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnCultureEx" android:text="Exchange"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnTradeWar" android:text="Trade War"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnEconSpy" android:text="Econ Spy"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnRecall" android:text="Recall"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnSecret" android:text="Secret"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnRenegotiate" android:text="Renegotiate"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"
+                android:visibility="gone"/>
+            <Button android:id="@+id/btnNegotiate" android:text="🕊 Negotiate"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+            <Button android:id="@+id/btnPoker" android:text="🃏 Poker"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="11sp" android:minHeight="0dp" android:paddingHorizontal="10dp"/>
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>

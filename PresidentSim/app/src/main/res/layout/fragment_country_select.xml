@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Choose your nation"
+        android:textColor="@color/gold"
+        android:textSize="22sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="You will lead this country for up to 20 in-game years."
+        android:textColor="@color/text_secondary"
+        android:paddingBottom="6dp"/>
+
+    <RadioGroup android:id="@+id/difficulty"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingBottom="6dp">
+        <RadioButton android:id="@+id/diffEasy"   android:text="Easy"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"/>
+        <RadioButton android:id="@+id/diffNormal" android:text="Normal" android:checked="true"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"/>
+        <RadioButton android:id="@+id/diffHard"   android:text="Hard"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"/>
+    </RadioGroup>
+
+    <TextView android:text="Ideology"
+        android:textColor="@color/gold" android:textStyle="bold"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+    <Spinner android:id="@+id/ideologySpinner"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingBottom="6dp"/>
+
+    <TextView android:id="@+id/ideologyDesc"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary" android:textSize="12sp"
+        android:paddingBottom="10dp"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</LinearLayout>

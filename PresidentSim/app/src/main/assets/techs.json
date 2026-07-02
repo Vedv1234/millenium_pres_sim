@@ -1,0 +1,10 @@
+[
+  {"id":"renewables","name":"Renewable Energy","cost":2000000,"researchMonths":6,"prereqs":[],"description":"Boosts solar farm output and approval."},
+  {"id":"adv_medicine","name":"Advanced Medicine","cost":2500000,"researchMonths":7,"prereqs":[],"description":"Boosts hospital GDP contribution and approval."},
+  {"id":"cyber_warfare","name":"Cyber Warfare","cost":3500000,"researchMonths":8,"prereqs":[],"description":"Unlocks espionage actions and intel boost."},
+  {"id":"ai","name":"Artificial Intelligence","cost":5000000,"researchMonths":10,"prereqs":["cyber_warfare"],"description":"Productivity surge across all sectors."},
+  {"id":"nuclear","name":"Nuclear Technology","cost":6000000,"researchMonths":12,"prereqs":[],"description":"Nuclear deterrent: opponents less likely to attack."},
+  {"id":"space_program","name":"Space Program","cost":8000000,"researchMonths":14,"prereqs":["renewables"],"description":"Unlocks Space Center; large approval bonus."},
+  {"id":"biotech","name":"Biotechnology","cost":4000000,"researchMonths":9,"prereqs":["adv_medicine"],"description":"Pandemic resistance + GDP growth."},
+  {"id":"drone_swarms","name":"Drone Swarms","cost":4500000,"researchMonths":9,"prereqs":["ai"],"description":"Military combat power +20%."}
+]

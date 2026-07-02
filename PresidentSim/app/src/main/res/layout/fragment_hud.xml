@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingEnd="@dimen/screen_padding"
+    android:paddingTop="@dimen/space_md"
+    android:paddingBottom="@dimen/space_sm">
+
+    <!-- ===================== STICKY HEADER ===================== -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_card"
+        android:padding="@dimen/card_padding">
+
+        <TextView android:id="@+id/flag"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="34sp"
+            android:paddingEnd="12dp"/>
+
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/countryName"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/text_primary" android:textSize="18sp"
+                android:textStyle="bold"
+                android:singleLine="true"
+                android:ellipsize="end"/>
+            <TextView android:id="@+id/date"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/text_secondary" android:textSize="12sp"
+                android:letterSpacing="0.05"
+                android:paddingTop="2dp"/>
+        </LinearLayout>
+
+        <Button android:id="@+id/btnNext"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Next ▶"
+            android:minWidth="92dp"/>
+    </LinearLayout>
+
+    <!-- ===================== TAB BAR ===================== -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_tabbar"
+        android:padding="3dp"
+        android:layout_marginTop="@dimen/space_sm">
+
+        <Button android:id="@+id/tabStatusBtn"
+            style="@style/TabButton"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Status"/>
+        <Button android:id="@+id/tabActionsBtn"
+            style="@style/TabButton"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Actions"/>
+        <Button android:id="@+id/tabNewsBtn"
+            style="@style/TabButton"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="News"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="@dimen/space_sm"
+            android:paddingBottom="@dimen/space_xl">
+
+            <!-- ===================== TAB: STATUS ===================== -->
+            <LinearLayout android:id="@+id/tabStatus"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView style="@style/SectionHeader" android:text="Nation"/>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Treasury"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/treasury" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="GDP (annual)"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/gdp" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Approval"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/approval" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Military"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/military" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Pollution"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/pollution" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Coup risk"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/coupRisk" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Warheads"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/nukes" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Markets"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/marketIndex" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView style="@style/SectionHeader" android:text="Society"/>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Population"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/population" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Inflation"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/inflation" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Corruption"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/corruption" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Tourism/mo"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/tourism" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Education"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/education" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    <LinearLayout style="@style/StatCard"
+                        android:orientation="vertical"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <TextView style="@style/StatLabel" android:text="Healthcare"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <TextView android:id="@+id/healthcare" style="@style/StatValue"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView style="@style/SectionHeader" android:text="Politics"/>
+
+                <TextView android:id="@+id/factionLine" style="@style/BodyText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:padding="@dimen/card_padding"
+                    android:layout_marginTop="@dimen/card_gap"
+                    android:lineSpacingExtra="4dp"/>
+
+                <TextView android:id="@+id/branchLine" style="@style/BodyText"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:padding="@dimen/card_padding"
+                    android:layout_marginTop="@dimen/card_gap"
+                    android:textSize="12sp"
+                    android:lineSpacingExtra="4dp"/>
+
+                <TextView android:id="@+id/approvalChart"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:padding="@dimen/card_padding"
+                    android:layout_marginTop="@dimen/card_gap"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/gold" android:textSize="13sp"
+                    android:letterSpacing="0.05"/>
+
+                <TextView android:id="@+id/unSeat"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:background="@drawable/bg_card"
+                    android:padding="@dimen/card_padding"
+                    android:layout_marginTop="@dimen/card_gap"
+                    android:textColor="@color/gold" android:textStyle="bold"/>
+            </LinearLayout>
+
+            <!-- ===================== TAB: ACTIONS ===================== -->
+            <LinearLayout android:id="@+id/tabActions"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <TextView style="@style/SectionHeader" android:text="Quick Actions"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="@dimen/space_xs">
+                    <Button android:id="@+id/btnPressConf"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="📰 Press"/>
+                    <Button android:id="@+id/btnBudget"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="💰 Budget"/>
+                    <Button android:id="@+id/btnSotu"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="🎤 SOTU"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button android:id="@+id/btnRoulette"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="🎡 Roulette"/>
+                    <Button android:id="@+id/btnStock"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="📈 Markets"/>
+                    <Button android:id="@+id/btnDebate"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="🗳 Debate"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <Button android:id="@+id/btnHostage"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="🔫 Hostage"/>
+                    <Button android:id="@+id/btnQuiz"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="📺 Quiz"/>
+                    <Button android:id="@+id/btnParade"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="🎉 Parade"/>
+                </LinearLayout>
+
+                <Button android:id="@+id/btnActivities"
+                    style="@style/GhostButton"
+                    android:text="🎭 Presidential Activities"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"/>
+
+                <Button android:id="@+id/btnCoupNight"
+                    style="@style/DangerButton"
+                    android:text="🛡 Defend Against Coup"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:visibility="gone"/>
+
+                <Button android:id="@+id/btnRebel"
+                    style="@style/DangerButton"
+                    android:text="⚔ Suppress Rebellion"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_sm"
+                    android:visibility="gone"/>
+
+                <TextView style="@style/SectionHeader" android:text="Cabinet"/>
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:layout_marginTop="@dimen/space_xs">
+
+                    <Button android:id="@+id/btnBuild"      android:text="🏗 Build"      android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnDiplomacy"  android:text="🤝 Diplomacy"  android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnWar"        android:text="⚔ War"        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnSummit"     android:text="🌐 Summits"    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnResearch"   android:text="🔬 Research"   android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnEvents"     android:text="📜 Events"     android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnCabinet"    android:text="🏛 Cabinet"    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnPropaganda" android:text="📡 Propaganda" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnStrategy"   android:text="🎯 Strategy"   android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnGovernance" android:text="⚖ Governance" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                    <Button android:id="@+id/btnSettings"   style="@style/GhostButton" android:text="⚙ Settings" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1"/>
+                </GridLayout>
+            </LinearLayout>
+
+            <!-- ===================== TAB: NEWS ===================== -->
+            <LinearLayout android:id="@+id/tabNews"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <TextView style="@style/SectionHeader" android:text="News Wire"/>
+
+                <TextView android:id="@+id/news"
+                    style="@style/BodyText"
+                    android:background="@drawable/bg_card"
+                    android:padding="@dimen/card_padding"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:lineSpacingExtra="4dp"/>
+
+                <TextView android:id="@+id/gameOverBanner"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:padding="@dimen/card_padding" android:layout_marginTop="@dimen/space_lg"
+                    android:background="@drawable/bg_danger_button"
+                    android:textColor="#FFFFFF" android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:letterSpacing="0.05"
+                    android:textAlignment="center"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

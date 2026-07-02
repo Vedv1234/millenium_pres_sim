@@ -1,0 +1,23 @@
+<resources>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_lg">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="space_2xl">32dp</dimen>
+
+    <dimen name="screen_padding">16dp</dimen>
+
+    <dimen name="card_padding">14dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <dimen name="card_gap">8dp</dimen>
+
+    <dimen name="btn_min_height">44dp</dimen>
+    <dimen name="btn_corner">12dp</dimen>
+
+    <dimen name="text_section">14sp</dimen>
+    <dimen name="text_label">11sp</dimen>
+    <dimen name="text_value">19sp</dimen>
+    <dimen name="text_body">13sp</dimen>
+    <dimen name="text_title">22sp</dimen>
+</resources>

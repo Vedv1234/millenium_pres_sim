@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:orientation="horizontal" android:padding="12dp" android:layout_margin="4dp"
+    android:gravity="center_vertical">
+
+    <TextView android:id="@+id/flag"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textSize="22sp" android:paddingEnd="10dp"/>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/name"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_primary" android:textStyle="bold"/>
+        <TextView android:id="@+id/info"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:textSize="12sp"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <Button android:id="@+id/btn"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Declare" android:textSize="12sp"/>
+        <Button android:id="@+id/btnCyber"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Cyber" android:textSize="11sp"/>
+        <Button android:id="@+id/btnArms"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Arms $4M" android:textSize="11sp"/>
+        <Button android:id="@+id/btnProxy"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Proxy War" android:textSize="11sp"/>
+        <Button android:id="@+id/btnBackChannel"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Back-Ch $3M" android:textSize="11sp"
+            android:visibility="gone"/>
+        <Button android:id="@+id/btnSabotage"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Sabotage $2M" android:textSize="11sp"
+            android:visibility="gone"/>
+        <Button android:id="@+id/btnSurrender"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Surrender" android:textSize="11sp"
+            android:visibility="gone"/>
+        <Button android:id="@+id/btnBlockade"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Blockade $3M" android:textSize="11sp"
+            android:visibility="gone"/>
+        <Button android:id="@+id/btnBattle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="⚔ Plan Battle" android:textSize="11sp"
+            android:visibility="gone"/>
+    </LinearLayout>
+</LinearLayout>

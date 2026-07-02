@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout android:orientation="vertical"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+
+        <TextView android:text="Settings"
+            android:textColor="@color/gold" android:textSize="22sp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Cloud Save (Firebase Spark)"
+            android:textColor="@color/gold" android:paddingTop="14dp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Upload/download is manual to stay safely inside Firebase's free Spark daily quota."
+            android:textColor="@color/text_secondary" android:paddingBottom="8dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnUpload"
+            android:text="Upload current save to cloud"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnList"
+            android:text="List cloud saves"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <LinearLayout android:id="@+id/cloudList"
+            android:orientation="vertical"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:text="Treasury"
+            android:textColor="@color/gold" android:paddingTop="20dp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <TextView android:id="@+id/loanInfo"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary" android:paddingBottom="6dp"/>
+
+        <Button android:id="@+id/btnLoan"
+            android:text="Take loan ($10M @ 5% / 60mo)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:text="World &amp; Achievements"
+            android:textColor="@color/gold" android:paddingTop="20dp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnRankings"
+            android:text="World Rankings"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <LinearLayout android:id="@+id/achievementsList"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+
+        <TextView android:text="New Game"
+            android:textColor="@color/gold" android:paddingTop="20dp" android:textStyle="bold"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+        <Button android:id="@+id/btnReset"
+            android:text="Start a new game (discards current)"
+            android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>
